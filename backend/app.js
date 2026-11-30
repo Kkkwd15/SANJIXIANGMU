@@ -27,6 +27,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 // /api/ 前缀路由挂载（后续按模块追加）
+app.use('/api/sun_db', require('./routes/sun_db_routes'));
 // app.use('/api/sun_users', require('./routes/sun_user_routes'));
 
 // 统一 JSON 响应格式：{ code, msg, data }
