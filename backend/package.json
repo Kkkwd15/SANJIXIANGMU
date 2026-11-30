@@ -1,7 +1,7 @@
 {
   "name": "sun-minsu-backend",
   "version": "1.0.0",
-  "description": "KK民宿服务网站后端（Node.js + Express，RESTful + MVC）",
+  "description": "菜鸟物流官网后端（Node.js + Express，RESTful + MVC）",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",

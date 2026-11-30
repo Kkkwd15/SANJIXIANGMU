@@ -2,7 +2,7 @@
  * 姓名：孙宁 | 学号：24001011016 |
  * 时间：2026-11-30 | 大模型：Auto
  *
- * KK民宿服务网站 后端入口
+ * 菜鸟物流官网 后端入口
  * - 端口固定 9016
  * - 所有接口以 /api/ 为前缀（RESTful + MVC）
  * - express.static 托管 frontend/ 目录
@@ -42,5 +42,5 @@ app.use('/api', (req, res) => {
 
 // 启动服务
 app.listen(sun_port, () => {
-  console.log(`[sun] KK民宿服务网站后端已启动：http://localhost:${sun_port}`);
+  console.log(`[sun] 菜鸟物流官网后端已启动：http://localhost:${sun_port}`);
 });
