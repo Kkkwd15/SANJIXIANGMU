@@ -1,0 +1,21 @@
+# 姓名：孙宁 | 学号：24001011016 | 时间：2026-11-30 | 大模型：Auto
+
+# 依赖
+node_modules/
+
+# 环境变量（数据库凭据）
+.env
+.env.local
+backend/.env
+
+# 日志与临时文件
+*.log
+npm-debug.log*
+logs/
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.idea/
+.vscode/
+*.swp
