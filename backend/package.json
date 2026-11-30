@@ -1,0 +1,16 @@
+{
+  "name": "sun-minsu-backend",
+  "version": "1.0.0",
+  "description": "KK民宿服务网站后端（Node.js + Express，RESTful + MVC）",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  }
+}
