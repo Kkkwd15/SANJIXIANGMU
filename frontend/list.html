@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙宁 | 学号：24001011016 | 时间：2026-12-03 | 大模型：Auto
+  菜鸟物流网站（移动端）—— 寄件服务列表（二级页面，分类 / 排序 / 分页）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>寄件服务列表 · 菜鸟物流</title>
+  <link rel="stylesheet" href="css/sunning.css">
+</head>
+<body>
+  <div class="sun_page">
+    <header class="sun_topbar">
+      <a class="sun_topbar_back" href="index.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-arrow"></use></svg>
+        <span>首页</span>
+      </a>
+      <span class="sun_topbar_title">寄件服务</span>
+      <div class="sun_topbar_space"></div>
+      <a class="sun_search_entry" style="flex:none;width:8.5rem" href="search.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-search"></use></svg>
+        <span>搜索</span>
+      </a>
+    </header>
+
+    <main class="sun_main">
+      <!-- 分类选项卡 -->
+      <div class="sun_tabs" id="sun_tabs">
+        <button class="sun_tab sun_tab_active" data-category="全部">全部</button>
+        <button class="sun_tab" data-category="经济">经济型</button>
+        <button class="sun_tab" data-category="特快">特快型</button>
+        <button class="sun_tab" data-category="大件">大件运输</button>
+      </div>
+
+      <!-- 排序 -->
+      <div class="sun_sortbar" id="sun_sortbar">
+        <button class="sun_sortbtn sun_sortbtn_active" data-sort="default">综合排序</button>
+        <button class="sun_sortbtn" data-sort="price_asc">价格最低</button>
+        <button class="sun_sortbtn" data-sort="speed">时效最快</button>
+        <button class="sun_sortbtn" data-sort="rep">口碑最好</button>
+      </div>
+
+      <p class="sun_muted" id="sun_list_summary">正在加载服务…</p>
+
+      <section id="sun_list" style="margin-top:0.5rem">
+        <div class="sun_skeleton"></div>
+        <div class="sun_skeleton"></div>
+        <div class="sun_skeleton"></div>
+      </section>
+
+      <div class="sun_pager" id="sun_pager"></div>
+    </main>
+
+    <footer class="sun_footer">
+      <p><strong>菜鸟物流网站（移动端）</strong> · 高级网页设计 I 三级项目</p>
+      <p>孙宁 · 24001011016</p>
+    </footer>
+
+    <nav class="sun_tabbar">
+      <a class="sun_tabbar_item" href="index.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-home"></use></svg><span>首页</span>
+      </a>
+      <a class="sun_tabbar_item sun_tabbar_active" href="list.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-truck"></use></svg><span>服务</span>
+      </a>
+      <a class="sun_tabbar_item" href="send.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-send"></use></svg><span>寄件</span>
+      </a>
+      <a class="sun_tabbar_item" href="profile.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-user"></use></svg><span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/sun_common.js"></script>
+  <script src="js/sun_list.js"></script>
+</body>
+</html>

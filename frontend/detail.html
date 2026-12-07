@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙宁 | 学号：24001011016 | 时间：2026-12-03 | 大模型：Auto
+  菜鸟物流网站（移动端）—— 寄件服务详情（三级页面，URL 传参按 id 加载）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ff6a00">
+  <title>服务详情 · 菜鸟物流</title>
+  <link rel="stylesheet" href="css/sunning.css">
+</head>
+<body>
+  <div class="sun_page">
+    <header class="sun_topbar">
+      <a class="sun_topbar_back" href="list.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-arrow"></use></svg>
+        <span>服务列表</span>
+      </a>
+      <span class="sun_topbar_title">服务详情</span>
+      <div class="sun_topbar_space"></div>
+      <a class="sun_topbar_back" href="index.html">首页</a>
+    </header>
+
+    <main class="sun_main" id="sun_detail_main">
+      <section class="sun_detail_hero" id="sun_detail_hero">
+        <div class="sun_detail_head">
+          <span class="sun_detail_logo">
+            <svg class="sun_ico sun_ico_lg" aria-hidden="true"><use href="images/sunning-icons.svg#sun-box"></use></svg>
+          </span>
+          <div>
+            <h1 class="sun_detail_name" id="sun_detail_name">加载中…</h1>
+            <div class="sun_detail_tags" id="sun_detail_tags"></div>
+          </div>
+        </div>
+        <div class="sun_detail_price">
+          <small>首重</small><b id="sun_detail_price">--</b><span>元起 / 1kg</span>
+        </div>
+        <div class="sun_detail_stats">
+          <div><b id="sun_detail_days">--</b>预计时效</div>
+          <div><b id="sun_detail_rep">--</b>口碑评分</div>
+          <div><b id="sun_detail_insure">--</b>易碎保价</div>
+        </div>
+      </section>
+
+      <section class="sun_card" style="margin-top:0.875rem">
+        <div class="sun_section_head"><h2 class="sun_section_title">服务介绍</h2></div>
+        <p class="sun_muted" id="sun_detail_intro" style="font-size:0.8125rem;line-height:1.8;color:#5b6474">正在加载…</p>
+      </section>
+
+      <section class="sun_card" style="margin-top:0.875rem">
+        <div class="sun_section_head"><h2 class="sun_section_title">运费参考</h2><span class="sun_muted">首重 + 续重计费</span></div>
+        <table class="sun_table">
+          <thead><tr><th>重量</th><th>计费方式</th><th>参考价</th></tr></thead>
+          <tbody id="sun_detail_prices"></tbody>
+        </table>
+      </section>
+
+      <section class="sun_card" style="margin-top:0.875rem">
+        <div class="sun_section_head"><h2 class="sun_section_title">服务范围</h2></div>
+        <div class="sun_carrier_tags" id="sun_detail_cities"></div>
+      </section>
+
+      <section class="sun_card" style="margin-top:0.875rem">
+        <div class="sun_section_head"><h2 class="sun_section_title">常见问题</h2></div>
+        <div id="sun_detail_faq"></div>
+      </section>
+
+      <section class="sun_section">
+        <div class="sun_section_head"><h2 class="sun_section_title">大家都在用</h2></div>
+        <div class="sun_related" id="sun_detail_related"></div>
+      </section>
+    </main>
+
+    <footer class="sun_footer">
+      <p><strong>菜鸟物流网站（移动端）</strong> · 高级网页设计 I 三级项目</p>
+      <p>孙宁 · 24001011016</p>
+    </footer>
+
+    <div class="sun_actionbar">
+      <a class="sun_btn sun_btn_line" href="list.html">对比其他</a>
+      <a class="sun_btn" id="sun_detail_go">立即寄件</a>
+    </div>
+  </div>
+
+  <script src="js/sun_common.js"></script>
+  <script src="js/sun_detail.js"></script>
+</body>
+</html>

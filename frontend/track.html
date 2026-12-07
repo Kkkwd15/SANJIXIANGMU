@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙宁 | 学号：24001011016 | 时间：2026-12-03 | 大模型：Auto
+  菜鸟物流网站（移动端）—— 物流查询页（单号查询 + 轨迹时间轴 + canvas 扫描动效）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>物流查询 · 菜鸟物流</title>
+  <link rel="stylesheet" href="css/sunning.css">
+</head>
+<body>
+  <div class="sun_page">
+    <header class="sun_topbar">
+      <a class="sun_topbar_back" href="index.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-arrow"></use></svg>
+        <span>首页</span>
+      </a>
+      <span class="sun_topbar_title">物流查询</span>
+    </header>
+
+    <main class="sun_main">
+      <div class="sun_track_search">
+        <input class="sun_track_input" id="sun_track_input" type="text" inputmode="text"
+               placeholder="请输入快递单号，如 CN2026120001" maxlength="24" autocomplete="off">
+        <button class="sun_btn" id="sun_track_btn">查询</button>
+      </div>
+      <p class="sun_muted" style="margin-top:0.5rem">演示单号：CN2026120001（已签收）、CN2026120002（运输中）</p>
+
+      <div class="sun_track_scan">
+        <div class="sun_track_ring" id="sun_track_ring">
+          <canvas id="sun_track_canvas" width="88" height="88" aria-hidden="true"></canvas>
+        </div>
+      </div>
+
+      <div id="sun_track_history" class="sun_chips"></div>
+
+      <section id="sun_track_result" style="margin-top:0.875rem"></section>
+    </main>
+
+    <footer class="sun_footer">
+      <p><strong>菜鸟物流网站（移动端）</strong> · 高级网页设计 I 三级项目</p>
+      <p>孙宁 · 24001011016</p>
+    </footer>
+
+    <nav class="sun_tabbar">
+      <a class="sun_tabbar_item" href="index.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-home"></use></svg><span>首页</span>
+      </a>
+      <a class="sun_tabbar_item" href="list.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-truck"></use></svg><span>服务</span>
+      </a>
+      <a class="sun_tabbar_item" href="send.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-send"></use></svg><span>寄件</span>
+      </a>
+      <a class="sun_tabbar_item" href="profile.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-user"></use></svg><span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/sun_common.js"></script>
+  <script src="js/sun_track.js"></script>
+</body>
+</html>

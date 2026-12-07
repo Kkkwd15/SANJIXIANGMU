@@ -1,93 +1,200 @@
 <!DOCTYPE html>
 <!--
-  姓名：孙宁 | 学号：24001011016 |
-  时间：2026-11-30 | 大模型：Auto
-  菜鸟物流官网 —— 首页（项目信息 + 页面导航 + canvas 背景动画）
+  姓名：孙宁 | 学号：24001011016 | 时间：2026-12-03 | 大模型：Auto
+  菜鸟物流网站（移动端）—— 首页（一级页面）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>菜鸟物流官网首页</title>
-  <link rel="stylesheet" href="css/sun_index.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ff6a00">
+  <meta name="description" content="菜鸟物流移动端：寄快递、查快递、AI 智能选快递、服务网点查询">
+  <title>菜鸟物流 · 寄快递查快递一站式服务</title>
+  <link rel="stylesheet" href="css/sunning.css">
 </head>
 <body>
-  <!-- canvas 背景动画 -->
-  <canvas id="sun_canvas_bg" aria-hidden="true"></canvas>
-
-  <!-- 页面主体 -->
   <div class="sun_page">
-    <header class="sun_hero">
-      <p class="sun_badge">课程设计 · LLM 应用设计</p>
-      <h1 class="sun_title">菜鸟物流</h1>
-      <p class="sun_subtitle">包裹必达，使命必达 —— 快递物流一站式服务平台</p>
+    <!-- 顶部：定位 + 搜索 -->
+    <header class="sun_home_head">
+      <div class="sun_topbar">
+        <a class="sun_home_location" href="about.html#stations">
+          <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-location"></use></svg>
+          <span>大连市</span>
+        </a>
+        <div class="sun_topbar_space"></div>
+        <a class="sun_home_location" href="about.html">
+          <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-bell"></use></svg>
+          <span>消息</span>
+        </a>
+      </div>
 
-      <div class="sun_meta">
-        <div class="sun_meta_item">
-          <span class="sun_meta_label">姓名</span>
-          <span class="sun_meta_value">孙宁</span>
-        </div>
-        <div class="sun_meta_item">
-          <span class="sun_meta_label">学号</span>
-          <span class="sun_meta_value">24001011016</span>
-        </div>
-        <div class="sun_meta_item">
-          <span class="sun_meta_label">项目名称</span>
-          <span class="sun_meta_value">菜鸟物流官网</span>
-        </div>
-        <div class="sun_meta_item">
-          <span class="sun_meta_label">项目类别</span>
-          <span class="sun_meta_value">物流服务类 · 快递物流服务平台</span>
-        </div>
+      <a class="sun_home_search" href="search.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-search"></use></svg>
+        <span>寄快递 / 查物流 / 找网点</span>
+      </a>
+
+      <div class="sun_home_hero_actions">
+        <a class="sun_home_hero_btn" href="send.html">
+          <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-send"></use></svg>
+          <span>在线寄件</span>
+        </a>
+        <a class="sun_home_hero_btn" href="track.html">
+          <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-box"></use></svg>
+          <span>物流查询</span>
+        </a>
       </div>
     </header>
 
-    <!-- 页面导航（所有已完成 html 页面的超链接） -->
-    <main class="sun_nav_section">
-      <h2 class="sun_section_title">页面导航</h2>
-      <nav class="sun_nav_grid">
-        <a class="sun_nav_card sun_nav_active" href="index.html">
-          <span class="sun_nav_icon">🏠</span>
-          <span class="sun_nav_name">首页</span>
-          <span class="sun_nav_desc">项目介绍与导航入口</span>
-          <span class="sun_nav_tag">已上线</span>
-        </a>
+    <main class="sun_main">
+      <!-- 公告跑马灯 -->
+      <div class="sun_notice" id="sun_notice">
+        <span class="sun_notice_badge">公告</span>
+        <div class="sun_notice_body"><span class="sun_notice_item" id="sun_notice_text">正在加载最新服务公告…</span></div>
+      </div>
 
-        <a class="sun_nav_card sun_nav_disabled" href="javascript:void(0)" aria-disabled="true">
-          <span class="sun_nav_icon">📦</span>
-          <span class="sun_nav_name">物流查询</span>
-          <span class="sun_nav_desc">快递单号实时追踪</span>
-          <span class="sun_nav_tag sun_tag_pending">开发中</span>
+      <!-- 快捷入口 -->
+      <nav class="sun_quick">
+        <a class="sun_quick_item" href="send.html">
+          <span class="sun_quick_icon"><svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-send"></use></svg></span>
+          <span>寄快递</span>
         </a>
-
-        <a class="sun_nav_card sun_nav_disabled" href="javascript:void(0)" aria-disabled="true">
-          <span class="sun_nav_icon">🚚</span>
-          <span class="sun_nav_name">在线寄件</span>
-          <span class="sun_nav_desc">下单寄件上门取件</span>
-          <span class="sun_nav_tag sun_tag_pending">开发中</span>
+        <a class="sun_quick_item" href="track.html">
+          <span class="sun_quick_icon"><svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-scan"></use></svg></span>
+          <span>查快递</span>
         </a>
-
-        <a class="sun_nav_card sun_nav_disabled" href="javascript:void(0)" aria-disabled="true">
-          <span class="sun_nav_icon">📍</span>
-          <span class="sun_nav_name">服务网点</span>
-          <span class="sun_nav_desc">附近驿站与网点查询</span>
-          <span class="sun_nav_tag sun_tag_pending">开发中</span>
+        <a class="sun_quick_item" href="list.html">
+          <span class="sun_quick_icon"><svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-truck"></use></svg></span>
+          <span>寄件服务</span>
         </a>
-
-        <a class="sun_nav_card" href="database.html">
-          <span class="sun_nav_icon">🗄️</span>
-          <span class="sun_nav_name">数据库连接</span>
-          <span class="sun_nav_desc">输入账号密码连接 MySQL</span>
-          <span class="sun_nav_tag">已上线</span>
+        <a class="sun_quick_item" href="about.html#stations">
+          <span class="sun_quick_icon"><svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-store"></use></svg></span>
+          <span>服务网点</span>
+        </a>
+        <a class="sun_quick_item" href="orders.html">
+          <span class="sun_quick_icon"><svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-box"></use></svg></span>
+          <span>我的订单</span>
         </a>
       </nav>
+
+      <!-- 轮播图（自动播放 + 手势滑动 + 指示点） -->
+      <section class="sun_banner" id="sun_banner" aria-label="活动轮播">
+        <div class="sun_banner_track" id="sun_banner_track">
+          <div class="sun_banner_item">
+            <div class="sun_slide sun_slide_1">
+              <div class="sun_slide_text">
+                <span class="sun_slide_badge">双十二寄件节</span>
+                <h3>首重 8 元起</h3>
+                <p>满 3 单再减 5 元，寄得越多省得越多</p>
+              </div>
+              <svg class="sun_slide_art" viewBox="0 0 120 120" aria-hidden="true">
+                <rect x="24" y="42" width="72" height="52" rx="8" fill="#fff" opacity=".92"/>
+                <path d="M24 56h72" stroke="#ff8a3d" stroke-width="3"/>
+                <path d="M60 42v52" stroke="#ff8a3d" stroke-width="3" opacity=".5"/>
+                <path d="M40 42l8-14h24l8 14" fill="#fff" opacity=".7"/>
+                <circle cx="96" cy="30" r="8" fill="#fff" opacity=".45"/>
+              </svg>
+            </div>
+          </div>
+          <div class="sun_banner_item">
+            <div class="sun_slide sun_slide_2">
+              <div class="sun_slide_text">
+                <span class="sun_slide_badge">AI 智能助手</span>
+                <h3>一句话帮你选快递</h3>
+                <p>说出目的地、重量和时效，算法替你算最优解</p>
+              </div>
+              <svg class="sun_slide_art" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="34" fill="none" stroke="#ffb066" stroke-width="3" opacity=".7"/>
+                <circle cx="60" cy="60" r="20" fill="#ffb066" opacity=".25"/>
+                <path d="M60 36l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="#ffd7b0"/>
+              </svg>
+            </div>
+          </div>
+          <div class="sun_banner_item">
+            <div class="sun_slide sun_slide_3">
+              <div class="sun_slide_text">
+                <span class="sun_slide_badge">时效升级</span>
+                <h3>次日达覆盖 200 城</h3>
+                <p>菜鸟速递全链路可视，包裹动态随时掌握</p>
+              </div>
+              <svg class="sun_slide_art" viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M26 46h44v34H26z" fill="#fff" opacity=".9"/>
+                <path d="M70 56h18l12 12v12H70z" fill="#fff" opacity=".7"/>
+                <circle cx="44" cy="84" r="7" fill="#fff"/><circle cx="88" cy="84" r="7" fill="#fff"/>
+                <path d="M20 34h34" stroke="#fff" stroke-width="4" opacity=".5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="sun_banner_dots" id="sun_banner_dots"></div>
+      </section>
+
+      <!-- AI 入口 -->
+      <a class="sun_ai_card" href="send.html#ai">
+        <div class="sun_ai_card_body">
+          <div class="sun_ai_card_title">
+            <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-sparkles"></use></svg>
+            AI 帮我选快递
+            <span class="sun_ai_badge">LLM</span>
+          </div>
+          <p class="sun_ai_card_desc">「3 公斤衣物寄杭州，明天到，哪家便宜？」<br>说完立刻给出最优推荐</p>
+        </div>
+        <span class="sun_ai_card_btn">去试试</span>
+      </a>
+
+      <!-- 服务承诺 -->
+      <div class="sun_promise">
+        <div class="sun_promise_item">
+          <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-clock"></use></svg>
+          <strong>准时必达</strong><span>超时赔付</span>
+        </div>
+        <div class="sun_promise_item">
+          <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-shield"></use></svg>
+          <strong>全程保价</strong><span>破损必赔</span>
+        </div>
+        <div class="sun_promise_item">
+          <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-headset"></use></svg>
+          <strong>7×24 客服</strong><span>随时响应</span>
+        </div>
+      </div>
+
+      <!-- 热门寄件服务（接口驱动） -->
+      <section class="sun_section">
+        <div class="sun_section_head">
+          <h2 class="sun_section_title">热门寄件服务</h2>
+          <a class="sun_section_more" href="list.html">全部服务
+            <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-arrow"></use></svg>
+          </a>
+        </div>
+        <div id="sun_hot_list">
+          <div class="sun_skeleton"></div>
+          <div class="sun_skeleton"></div>
+        </div>
+      </section>
     </main>
 
     <footer class="sun_footer">
-      <p>© 2026 菜鸟物流官网 | 孙宁 24001011016</p>
+      <p><strong>菜鸟物流网站（移动端）</strong> · 高级网页设计 I 三级项目</p>
+      <p>孙宁 · 24001011016 · 数据仅用于课程演示</p>
     </footer>
+
+    <!-- 底部导航 -->
+    <nav class="sun_tabbar">
+      <a class="sun_tabbar_item sun_tabbar_active" href="index.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-home"></use></svg><span>首页</span>
+      </a>
+      <a class="sun_tabbar_item" href="list.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-truck"></use></svg><span>服务</span>
+      </a>
+      <a class="sun_tabbar_item" href="send.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-send"></use></svg><span>寄件</span>
+      </a>
+      <a class="sun_tabbar_item" href="profile.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-user"></use></svg><span>我的</span>
+      </a>
+    </nav>
   </div>
 
-  <script src="js/sun_index.js"></script>
+  <script src="js/sun_common.js"></script>
+  <script src="js/sun_home.js"></script>
 </body>
 </html>
