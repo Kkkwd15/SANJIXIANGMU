@@ -1,11 +1,11 @@
-# 菜鸟物流网站（移动端）— 模仿与制作
+# 菜鸟物流网站（PC 端）— 模仿与制作
 
 > 姓名：孙宁 ｜ 学号：24001011016 ｜ 课程：高级网页设计 I 三级项目
-> 端：移动端 ｜ 后端路径：A（Node.js + Express + SQLite 真实数据库） ｜ 端口：9016
+> 端：PC 端 ｜ 后端路径：A（Node.js + Express + SQLite 真实数据库） ｜ 端口：9016
 
 ## 一、项目概况
 
-本项目以菜鸟物流 App 为模仿对象，使用**原生 HTML5 + CSS3 + ES6** 与 **Node.js + Express + SQLite** 实现一个完整的移动端物流服务平台，包含前台 11 个页面与后台管理端 6 个页面。
+本项目以菜鸟集团官网 cainiao.com 为模仿对象（蓝色企业风格），使用**原生 HTML5 + CSS3 + ES6** 与 **Node.js + Express + SQLite** 实现一个完整的PC 端物流服务平台，包含前台 11 个页面与后台管理端 6 个页面。
 
 核心功能：
 
@@ -33,7 +33,7 @@
 
 ```
 高级网页三级项目/
-├── frontend/                     # 前台（移动端）
+├── frontend/                     # 前台（PC 端）
 │   ├── index.html                # 首页（一级）
 │   ├── list.html                 # 寄件服务列表（二级）
 │   ├── detail.html               # 服务详情（三级，URL 传参）
@@ -54,7 +54,7 @@
 │   ├── config/sun_db.js          # SQLite 连接与查询封装
 │   ├── db/sun_schema.sql         # 建表脚本
 │   ├── db/sun_seed.sql           # 测试数据
-│   ├── models/                   # 数据访问层（5 张表）
+│   ├── models/                   # 数据访问层（6 张表）
 │   ├── controllers/              # 控制器（含 AI 助手与统计）
 │   ├── routes/                   # 路由（统一 /api/ 前缀）
 │   ├── middleware/               # 鉴权（401/403）、异常包装
@@ -167,5 +167,12 @@ npm start
 - 命名：类名/ID/变量/函数/表名/接口统一 `sun_` 前缀；全站唯一 CSS 为 `frontend/css/sunning.css`（姓名全拼）。
 - 每个 HTML / CSS / JS 文件头部均含姓名、学号、时间注释。
 - 项目规则：`agents.md`；接口文档：`docs/interface.md`；数据库文档：`docs/database.md`；提示词记录：`docs/prompt.md`。
-- 运行截图：`docs/screenshots/`；原型与模仿说明：`docs/reference/`。
+- 运行截图：`docs/screenshots/`（17 张 PC 端实拍截图，`pc-01-index-*` 至 `pc-16-admin-stations.png`）；原型与模仿说明：`docs/reference/`。
+
+## 九、PC 端设计说明
+
+- **模仿对象**：菜鸟集团官网 `https://www.cainiao.com`，采用其蓝色企业风格（主色 `#1677FF`）+ 橙色强调（`#FF6A00`），1200px 居中容器。
+- **统一导航/页脚**：`sun_common.js` 自动向所有前台页面注入 PC 顶部导航（Logo + 5 栏目 + 搜索 + 登录态）与深色多列页脚；后台采用深色固定侧栏 + 内容区布局。
+- **布局**：Flex/Grid 栅格，首页服务矩阵三栏、网络数据四栏、列表与订单双列卡片、寄件页左右两栏（右侧运费试算 sticky）。
+- **截图对照**：`docs/reference/imitate.md` 列出了菜鸟官网模块与本站实现的对应关系；`docs/screenshots/pc-01-index-top.png` 为首屏效果。
 - 安全：`.env`、`*.docx`、`*.db`、`node_modules/` 均已加入 `.gitignore`，不入库。
