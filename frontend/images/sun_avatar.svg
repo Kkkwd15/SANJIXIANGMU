@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="默认头像">
+  <!-- 姓名：孙宁 | 学号：24001011016 | 时间：2026-12-03 | 自绘默认头像 -->
+  <defs>
+    <linearGradient id="sun_avatar_g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd6b8"/>
+      <stop offset="1" stop-color="#ff9a4d"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" fill="url(#sun_avatar_g)"/>
+  <circle cx="60" cy="46" r="20" fill="#fff" opacity="0.92"/>
+  <path d="M22 118c4-24 18-34 38-34s34 10 38 34z" fill="#fff" opacity="0.92"/>
+</svg>

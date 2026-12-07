@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180" viewBox="0 0 240 180" role="img" aria-label="暂无数据">
+  <!-- 姓名：孙宁 | 学号：24001011016 | 时间：2026-12-03 | 自绘空状态插画 -->
+  <ellipse cx="120" cy="156" rx="72" ry="10" fill="#eceef2"/>
+  <path d="M60 82l60-26 60 26v46l-60 26-60-26z" fill="#f7f8fa" stroke="#e2e6ec" stroke-width="2"/>
+  <path d="M60 82l60 26 60-26M120 108v46" stroke="#e2e6ec" stroke-width="2" fill="none"/>
+  <path d="M60 82l60-26 60 26-60 26z" fill="#fff" stroke="#e2e6ec" stroke-width="2"/>
+  <circle cx="168" cy="120" r="26" fill="#fff" stroke="#ffb98a" stroke-width="3"/>
+  <path d="M186 138l16 16" stroke="#ffb98a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M160 120h16" stroke="#ffd0b0" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="60" cy="52" r="5" fill="#ffd9c2"/>
+  <circle cx="196" cy="44" r="7" fill="#ffe6d6"/>
+</svg>
