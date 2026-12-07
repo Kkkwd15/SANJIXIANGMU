@@ -1,16 +1,24 @@
 {
-  "name": "sun-minsu-backend",
+  "name": "sun-cainiao-backend",
   "version": "1.0.0",
-  "description": "菜鸟物流官网后端（Node.js + Express，RESTful + MVC）",
+  "description": "菜鸟物流网站（移动端）后端：Node.js + Express + SQLite，RESTful + MVC",
   "main": "app.js",
   "scripts": {
-    "start": "node app.js",
-    "dev": "node app.js"
+    "start": "node --no-warnings app.js",
+    "dev": "node --no-warnings app.js",
+    "db:init": "node --no-warnings scripts/sun_init_db.js"
   },
+  "keywords": [
+    "cainiao",
+    "express",
+    "sqlite",
+    "restful"
+  ],
+  "author": "孙宁",
+  "license": "MIT",
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
-    "express": "^4.19.2",
-    "mysql2": "^3.11.0"
+    "express": "^4.19.2"
   }
 }
