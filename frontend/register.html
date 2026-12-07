@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙宁 | 学号：24001011016 | 时间：2026-12-03 | 大模型：Auto
+  菜鸟物流网站（移动端）—— 注册页（正则校验 + 密码强度 + 加密入库）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>注册 · 菜鸟物流</title>
+  <link rel="stylesheet" href="css/sunning.css">
+</head>
+<body>
+  <div class="sun_page">
+    <div class="sun_auth_page">
+      <header class="sun_auth_head">
+        <a class="sun_auth_logo" href="index.html">
+          <img src="images/sun_logo.svg" alt="菜鸟物流">
+          <strong>菜鸟物流</strong>
+        </a>
+        <h1 class="sun_auth_title">创建账号</h1>
+        <p class="sun_auth_desc">注册即可在线寄件，首单立减 3 元</p>
+      </header>
+
+      <form class="sun_auth_form" id="sun_reg_form" novalidate>
+        <div class="sun_auth_field">
+          <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-user"></use></svg>
+          <input id="sun_reg_username" type="text" placeholder="用户名（字母开头 4-16 位）" maxlength="16" autocomplete="username">
+        </div>
+        <span class="sun_error_text" data-for="sun_reg_username"></span>
+
+        <div class="sun_auth_field">
+          <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-phone"></use></svg>
+          <input id="sun_reg_phone" type="tel" inputmode="numeric" placeholder="手机号" maxlength="11" autocomplete="tel">
+        </div>
+        <span class="sun_error_text" data-for="sun_reg_phone"></span>
+
+        <div class="sun_auth_field">
+          <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-shield"></use></svg>
+          <input id="sun_reg_password" type="password" placeholder="密码（6-20 位字母/数字）" maxlength="20" autocomplete="new-password">
+        </div>
+        <div class="sun_pwd_strength" id="sun_reg_strength"><i></i><i></i><i></i></div>
+
+        <div class="sun_auth_field">
+          <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-check"></use></svg>
+          <input id="sun_reg_confirm" type="password" placeholder="再次输入密码" maxlength="20" autocomplete="new-password">
+        </div>
+        <span class="sun_error_text" data-for="sun_reg_confirm"></span>
+
+        <div class="sun_auth_field">
+          <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-bell"></use></svg>
+          <input id="sun_reg_email" type="email" placeholder="邮箱（选填）" maxlength="40" autocomplete="email">
+        </div>
+        <span class="sun_error_text" data-for="sun_reg_email"></span>
+
+        <div class="sun_auth_extra">
+          <label class="sun_checkbox"><input type="checkbox" id="sun_reg_agree">我已阅读并同意《服务协议》</label>
+        </div>
+
+        <button class="sun_btn sun_btn_block" id="sun_reg_submit" type="submit">注册</button>
+      </form>
+
+      <p class="sun_auth_switch">已有账号？<a href="login.html">去登录</a></p>
+      <p class="sun_muted" style="text-align:center;margin-top:1.5rem"><a href="index.html">返回首页</a></p>
+    </div>
+  </div>
+
+  <script src="js/sun_common.js"></script>
+  <script src="js/sun_auth.js"></script>
+</body>
+</html>

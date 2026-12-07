@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙宁 | 学号：24001011016 | 时间：2026-12-03 | 大模型：Auto
+  菜鸟物流网站（移动端）—— 关于与帮助（网点查询 / 常见问题 / 客服）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>关于与帮助 · 菜鸟物流</title>
+  <link rel="stylesheet" href="css/sunning.css">
+</head>
+<body>
+  <div class="sun_page">
+    <header class="sun_topbar">
+      <a class="sun_topbar_back" href="profile.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-arrow"></use></svg>
+        <span>我的</span>
+      </a>
+      <span class="sun_topbar_title">关于与帮助</span>
+    </header>
+
+    <main class="sun_main">
+      <section class="sun_card" style="margin-top:0.75rem">
+        <div style="display:flex;align-items:center;gap:0.75rem">
+          <img src="images/sun_logo.svg" alt="菜鸟物流" style="width:3rem;height:3rem">
+          <div>
+            <h1 class="sun_section_title">菜鸟物流（移动端演示站）</h1>
+            <p class="sun_muted">高级网页设计 I 三级项目 · 孙宁 24001011016</p>
+          </div>
+        </div>
+        <p class="sun_muted" style="margin-top:0.75rem;line-height:1.9">
+          本站以菜鸟物流为模仿对象，使用原生 HTML5 + CSS3 + ES6 与 Node.js + Express + SQLite 实现，
+          提供在线寄件、物流查询、服务网点、订单管理与 AI 智能选快递等功能，数据均为课程演示数据。
+        </p>
+      </section>
+
+      <section class="sun_section" id="stations">
+        <div class="sun_section_head">
+          <h2 class="sun_section_title">服务网点</h2>
+          <span class="sun_muted" id="sun_station_total">加载中…</span>
+        </div>
+        <div class="sun_chips" id="sun_station_cities"></div>
+        <div id="sun_station_list" style="margin-top:0.75rem"></div>
+      </section>
+
+      <section class="sun_section">
+        <div class="sun_section_head"><h2 class="sun_section_title">常见问题</h2></div>
+        <div class="sun_card" id="sun_about_faq"></div>
+      </section>
+
+      <section class="sun_section">
+        <div class="sun_section_head"><h2 class="sun_section_title">联系我们</h2></div>
+        <div class="sun_cell_group" style="margin-top:0">
+          <a class="sun_cell" href="tel:4001001234">
+            <span class="sun_cell_icon"><svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-phone"></use></svg></span>
+            <span class="sun_cell_body"><span class="sun_cell_title">客服热线</span>
+              <span class="sun_cell_desc">400-100-1234（7×24 小时）</span></span>
+            <svg class="sun_ico sun_cell_arrow" aria-hidden="true"><use href="images/sunning-icons.svg#sun-arrow"></use></svg>
+          </a>
+          <a class="sun_cell" href="search.html">
+            <span class="sun_cell_icon"><svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-search"></use></svg></span>
+            <span class="sun_cell_body"><span class="sun_cell_title">自助搜索</span>
+              <span class="sun_cell_desc">搜索物流商、网点与公告</span></span>
+            <svg class="sun_ico sun_cell_arrow" aria-hidden="true"><use href="images/sunning-icons.svg#sun-arrow"></use></svg>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="sun_footer">
+      <p><strong>菜鸟物流网站（移动端）</strong> · 高级网页设计 I 三级项目</p>
+      <p>孙宁 · 24001011016 · v1.0.0</p>
+    </footer>
+
+    <nav class="sun_tabbar">
+      <a class="sun_tabbar_item" href="index.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-home"></use></svg><span>首页</span>
+      </a>
+      <a class="sun_tabbar_item" href="list.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-truck"></use></svg><span>服务</span>
+      </a>
+      <a class="sun_tabbar_item" href="send.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-send"></use></svg><span>寄件</span>
+      </a>
+      <a class="sun_tabbar_item sun_tabbar_active" href="profile.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-user"></use></svg><span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/sun_common.js"></script>
+  <script src="js/sun_about.js"></script>
+</body>
+</html>

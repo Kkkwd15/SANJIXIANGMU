@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙宁 | 学号：24001011016 | 时间：2026-12-03 | 大模型：Auto
+  菜鸟物流网站（移动端）—— 个人中心「我的」（含管理端入口）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ff6a00">
+  <title>我的 · 菜鸟物流</title>
+  <link rel="stylesheet" href="css/sunning.css">
+</head>
+<body>
+  <div class="sun_page">
+    <header class="sun_profile_head">
+      <div class="sun_topbar" style="background:transparent;border:none;height:2.5rem;padding:0">
+        <span class="sun_topbar_title" style="color:#fff">我的</span>
+        <div class="sun_topbar_space"></div>
+        <a class="sun_home_location" href="about.html">
+          <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-settings"></use></svg>
+          <span>设置</span>
+        </a>
+      </div>
+
+      <div class="sun_profile_user">
+        <img class="sun_profile_avatar" id="sun_profile_avatar" src="images/sun_avatar.svg" alt="用户头像">
+        <div style="flex:1">
+          <p class="sun_profile_name" id="sun_profile_name">未登录</p>
+          <p class="sun_profile_sub" id="sun_profile_sub">登录后查看订单与收藏</p>
+        </div>
+        <a class="sun_profile_login" id="sun_profile_login" href="login.html">登录 / 注册</a>
+      </div>
+
+      <div class="sun_profile_stats">
+        <a class="sun_profile_stat" href="orders.html?status=待揽收">
+          <b id="sun_profile_pending">0</b>待揽收
+        </a>
+        <a class="sun_profile_stat" href="orders.html?status=运输中">
+          <b id="sun_profile_transit">0</b>运输中
+        </a>
+        <a class="sun_profile_stat" href="orders.html?status=已签收">
+          <b id="sun_profile_done">0</b>已签收
+        </a>
+      </div>
+    </header>
+
+    <main class="sun_main">
+      <div class="sun_cell_group">
+        <a class="sun_cell" href="orders.html">
+          <span class="sun_cell_icon"><svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-box"></use></svg></span>
+          <span class="sun_cell_body">
+            <span class="sun_cell_title">我的订单</span>
+            <span class="sun_cell_desc">查看寄件记录与物流进度</span>
+          </span>
+          <svg class="sun_ico sun_cell_arrow" aria-hidden="true"><use href="images/sunning-icons.svg#sun-arrow"></use></svg>
+        </a>
+        <a class="sun_cell" href="track.html">
+          <span class="sun_cell_icon"><svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-scan"></use></svg></span>
+          <span class="sun_cell_body">
+            <span class="sun_cell_title">物流查询</span>
+            <span class="sun_cell_desc">输入单号查看实时轨迹</span>
+          </span>
+          <svg class="sun_ico sun_cell_arrow" aria-hidden="true"><use href="images/sunning-icons.svg#sun-arrow"></use></svg>
+        </a>
+        <a class="sun_cell" href="search.html">
+          <span class="sun_cell_icon"><svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-star"></use></svg></span>
+          <span class="sun_cell_body">
+            <span class="sun_cell_title">我的收藏</span>
+            <span class="sun_cell_desc">收藏的寄件服务与网点</span>
+          </span>
+          <span class="sun_cell_value" id="sun_profile_fav">0 项</span>
+          <svg class="sun_ico sun_cell_arrow" aria-hidden="true"><use href="images/sunning-icons.svg#sun-arrow"></use></svg>
+        </a>
+      </div>
+
+      <!-- 管理端入口（后台首页地址） -->
+      <div class="sun_cell_group">
+        <a class="sun_cell sun_cell_admin" id="sun_admin_entry" href="admin/index.html">
+          <span class="sun_cell_icon"><svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-chart"></use></svg></span>
+          <span class="sun_cell_body">
+            <span class="sun_cell_title">管理端</span>
+            <span class="sun_cell_desc" id="sun_admin_url">http://localhost:9016/admin/index.html</span>
+          </span>
+          <span class="sun_cell_value" id="sun_admin_state">需管理员</span>
+          <svg class="sun_ico sun_cell_arrow" aria-hidden="true"><use href="images/sunning-icons.svg#sun-arrow"></use></svg>
+        </a>
+      </div>
+
+      <div class="sun_cell_group">
+        <a class="sun_cell" href="about.html#stations">
+          <span class="sun_cell_icon"><svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-store"></use></svg></span>
+          <span class="sun_cell_body">
+            <span class="sun_cell_title">服务网点</span>
+            <span class="sun_cell_desc">查找附近菜鸟驿站</span>
+          </span>
+          <svg class="sun_ico sun_cell_arrow" aria-hidden="true"><use href="images/sunning-icons.svg#sun-arrow"></use></svg>
+        </a>
+        <a class="sun_cell" href="about.html">
+          <span class="sun_cell_icon"><svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-headset"></use></svg></span>
+          <span class="sun_cell_body">
+            <span class="sun_cell_title">帮助与客服</span>
+            <span class="sun_cell_desc">常见问题、7×24 在线客服</span>
+          </span>
+          <svg class="sun_ico sun_cell_arrow" aria-hidden="true"><use href="images/sunning-icons.svg#sun-arrow"></use></svg>
+        </a>
+      </div>
+
+      <button class="sun_btn sun_btn_block sun_btn_line" id="sun_profile_logout" type="button" style="margin-top:1rem">退出登录</button>
+      <p class="sun_muted" style="text-align:center;margin-top:0.75rem">当前版本 v1.0.0 · 数据仅用于课程演示</p>
+    </main>
+
+    <footer class="sun_footer">
+      <p><strong>菜鸟物流网站（移动端）</strong> · 高级网页设计 I 三级项目</p>
+      <p>孙宁 · 24001011016</p>
+    </footer>
+
+    <nav class="sun_tabbar">
+      <a class="sun_tabbar_item" href="index.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-home"></use></svg><span>首页</span>
+      </a>
+      <a class="sun_tabbar_item" href="list.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-truck"></use></svg><span>服务</span>
+      </a>
+      <a class="sun_tabbar_item" href="send.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-send"></use></svg><span>寄件</span>
+      </a>
+      <a class="sun_tabbar_item sun_tabbar_active" href="profile.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-user"></use></svg><span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/sun_common.js"></script>
+  <script src="js/sun_profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙宁 | 学号：24001011016 | 时间：2026-12-03 | 大模型：Auto
+  菜鸟物流网站（移动端）—— 登录页（表单校验 + 图形验证码 + 登录态保持）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>登录 · 菜鸟物流</title>
+  <link rel="stylesheet" href="css/sunning.css">
+</head>
+<body>
+  <div class="sun_page">
+    <div class="sun_auth_page">
+      <header class="sun_auth_head">
+        <a class="sun_auth_logo" href="index.html">
+          <img src="images/sun_logo.svg" alt="菜鸟物流">
+          <strong>菜鸟物流</strong>
+        </a>
+        <h1 class="sun_auth_title">欢迎回来</h1>
+        <p class="sun_auth_desc">登录后可寄件、查轨迹、管理订单</p>
+      </header>
+
+      <form class="sun_auth_form" id="sun_login_form" novalidate>
+        <div class="sun_auth_field">
+          <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-user"></use></svg>
+          <input id="sun_login_username" type="text" placeholder="用户名（字母开头 4-16 位）" autocomplete="username" maxlength="16">
+        </div>
+        <span class="sun_error_text" data-for="sun_login_username"></span>
+
+        <div class="sun_auth_field">
+          <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-shield"></use></svg>
+          <input id="sun_login_password" type="password" placeholder="密码（6-20 位）" autocomplete="current-password" maxlength="20">
+          <button class="sun_search_cancel" id="sun_login_eye" type="button">显示</button>
+        </div>
+        <span class="sun_error_text" data-for="sun_login_password"></span>
+
+        <div class="sun_auth_field">
+          <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-scan"></use></svg>
+          <input id="sun_login_captcha" type="text" placeholder="图形验证码" maxlength="4" autocomplete="off">
+          <span class="sun_captcha_img" id="sun_login_captcha_img" title="点击刷新验证码"></span>
+        </div>
+        <span class="sun_error_text" data-for="sun_login_captcha"></span>
+
+        <div class="sun_auth_extra">
+          <label class="sun_checkbox"><input type="checkbox" id="sun_login_remember" checked>记住登录状态</label>
+          <a href="register.html">忘记密码？</a>
+        </div>
+
+        <button class="sun_btn sun_btn_block" id="sun_login_submit" type="submit">登录</button>
+      </form>
+
+      <p class="sun_auth_switch">还没有账号？<a href="register.html">立即注册</a></p>
+      <div class="sun_auth_alt">演示账号</div>
+      <p class="sun_muted" style="text-align:center;line-height:1.9">
+        普通用户：sunning / 123456<br>管理员：admin / 123456
+      </p>
+      <p class="sun_muted" style="text-align:center;margin-top:1.5rem">
+        <a href="index.html">返回首页</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="js/sun_common.js"></script>
+  <script src="js/sun_auth.js"></script>
+</body>
+</html>
