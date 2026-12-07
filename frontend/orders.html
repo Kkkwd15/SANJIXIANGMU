@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙宁 | 学号：24001011016 | 时间：2026-12-03 | 大模型：Auto
+  菜鸟物流网站（移动端）—— 我的订单（状态选项卡 / 分页 / 详情弹层）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>我的订单 · 菜鸟物流</title>
+  <link rel="stylesheet" href="css/sunning.css">
+</head>
+<body>
+  <div class="sun_page">
+    <header class="sun_topbar">
+      <a class="sun_topbar_back" href="profile.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-arrow"></use></svg>
+        <span>我的</span>
+      </a>
+      <span class="sun_topbar_title">我的订单</span>
+      <div class="sun_topbar_space"></div>
+      <a class="sun_topbar_back" href="send.html">去寄件</a>
+    </header>
+
+    <main class="sun_main">
+      <div class="sun_tabs" id="sun_order_tabs">
+        <button class="sun_tab sun_tab_active" data-status="全部">全部</button>
+        <button class="sun_tab" data-status="待揽收">待揽收</button>
+        <button class="sun_tab" data-status="运输中">运输中</button>
+        <button class="sun_tab" data-status="已签收">已签收</button>
+        <button class="sun_tab" data-status="已取消">已取消</button>
+      </div>
+
+      <section id="sun_order_list" style="margin-top:0.5rem"></section>
+      <div class="sun_pager" id="sun_order_pager"></div>
+    </main>
+
+    <footer class="sun_footer">
+      <p><strong>菜鸟物流网站（移动端）</strong> · 高级网页设计 I 三级项目</p>
+      <p>孙宁 · 24001011016</p>
+    </footer>
+
+    <div class="sun_drawer_mask" id="sun_order_mask"></div>
+    <section class="sun_drawer" id="sun_order_drawer">
+      <header class="sun_drawer_head">
+        <div>
+          <p class="sun_sheet_title">订单详情</p>
+          <p class="sun_muted" id="sun_order_drawer_no">--</p>
+        </div>
+        <button class="sun_btn sun_btn_sm sun_btn_line" id="sun_order_close" type="button">关闭</button>
+      </header>
+      <div class="sun_drawer_body" id="sun_order_drawer_body"></div>
+    </section>
+  </div>
+
+  <script src="js/sun_common.js"></script>
+  <script src="js/sun_orders.js"></script>
+</body>
+</html>

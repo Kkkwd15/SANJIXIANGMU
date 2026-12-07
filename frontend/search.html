@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙宁 | 学号：24001011016 | 时间：2026-12-03 | 大模型：Auto
+  菜鸟物流网站（移动端）—— 搜索结果页（关键词搜索 / 搜索历史 / 结果高亮）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>搜索 · 菜鸟物流</title>
+  <link rel="stylesheet" href="css/sunning.css">
+</head>
+<body>
+  <div class="sun_page">
+    <header class="sun_topbar">
+      <div class="sun_search_bar">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-search"></use></svg>
+        <input id="sun_search_input" type="search" placeholder="搜索物流商 / 网点 / 公告" maxlength="20" autocomplete="off">
+      </div>
+      <button class="sun_search_cancel" id="sun_search_go" type="button">搜索</button>
+    </header>
+
+    <main class="sun_main">
+      <!-- 历史与热门 -->
+      <section id="sun_search_panel">
+        <div class="sun_history_head">
+          <span>搜索历史</span>
+          <button class="sun_history_clear" id="sun_search_clear" type="button">
+            <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-trash"></use></svg>清空
+          </button>
+        </div>
+        <div class="sun_chips" id="sun_search_history"><span class="sun_muted">暂无搜索历史</span></div>
+
+        <div class="sun_history_head"><span>热门搜索</span></div>
+        <div class="sun_chips" id="sun_search_hot">
+          <button class="sun_chip sun_chip_hot" data-kw="菜鸟速递">菜鸟速递</button>
+          <button class="sun_chip sun_chip_hot" data-kw="顺丰">顺丰</button>
+          <button class="sun_chip sun_chip_hot" data-kw="次日达">次日达</button>
+          <button class="sun_chip sun_chip_hot" data-kw="易碎">易碎保价</button>
+          <button class="sun_chip sun_chip_hot" data-kw="大连">大连网点</button>
+        </div>
+      </section>
+
+      <section id="sun_search_result" style="margin-top:1rem"></section>
+    </main>
+
+    <footer class="sun_footer">
+      <p><strong>菜鸟物流网站（移动端）</strong> · 高级网页设计 I 三级项目</p>
+      <p>孙宁 · 24001011016</p>
+    </footer>
+  </div>
+
+  <script src="js/sun_common.js"></script>
+  <script src="js/sun_search.js"></script>
+</body>
+</html>

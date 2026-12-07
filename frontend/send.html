@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙宁 | 学号：24001011016 | 时间：2026-12-03 | 大模型：Auto
+  菜鸟物流网站（移动端）—— 在线寄件页（表单校验 + 实时运费试算 + AI 智能助手）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>在线寄件 · 菜鸟物流</title>
+  <link rel="stylesheet" href="css/sunning.css">
+</head>
+<body>
+  <div class="sun_page">
+    <header class="sun_topbar">
+      <a class="sun_topbar_back" href="index.html">
+        <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-arrow"></use></svg>
+        <span>首页</span>
+      </a>
+      <span class="sun_topbar_title">在线寄件</span>
+      <div class="sun_topbar_space"></div>
+      <a class="sun_topbar_back" href="orders.html">我的订单</a>
+    </header>
+
+    <main class="sun_main">
+      <!-- 寄件人 -->
+      <section class="sun_card" style="margin-top:0.75rem">
+        <div class="sun_section_head">
+          <h2 class="sun_section_title">寄件人</h2>
+          <span class="sun_muted">上门揽收</span>
+        </div>
+        <div class="sun_row">
+          <div class="sun_form_group">
+            <label class="sun_form_label" for="sun_sender_name">姓名</label>
+            <input class="sun_input" id="sun_sender_name" type="text" placeholder="请输入姓名" maxlength="12">
+            <span class="sun_error_text" data-for="sun_sender_name"></span>
+          </div>
+          <div class="sun_form_group">
+            <label class="sun_form_label" for="sun_sender_phone">手机号</label>
+            <input class="sun_input" id="sun_sender_phone" type="tel" inputmode="numeric" placeholder="11 位手机号" maxlength="11">
+            <span class="sun_error_text" data-for="sun_sender_phone"></span>
+          </div>
+        </div>
+        <div class="sun_row">
+          <div class="sun_form_group">
+            <label class="sun_form_label" for="sun_sender_city">城市</label>
+            <select class="sun_select" id="sun_sender_city"></select>
+            <span class="sun_error_text" data-for="sun_sender_city"></span>
+          </div>
+          <div class="sun_form_group" style="flex:2">
+            <label class="sun_form_label" for="sun_sender_address">详细地址</label>
+            <input class="sun_input" id="sun_sender_address" type="text" placeholder="街道 / 门牌号" maxlength="40">
+            <span class="sun_error_text" data-for="sun_sender_address"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 收件人 -->
+      <section class="sun_card" style="margin-top:0.875rem">
+        <div class="sun_section_head">
+          <h2 class="sun_section_title">收件人</h2>
+          <button class="sun_btn sun_btn_sm sun_btn_ghost" id="sun_copy_sender" type="button">同寄件人</button>
+        </div>
+        <div class="sun_row">
+          <div class="sun_form_group">
+            <label class="sun_form_label" for="sun_receiver_name">姓名</label>
+            <input class="sun_input" id="sun_receiver_name" type="text" placeholder="请输入姓名" maxlength="12">
+            <span class="sun_error_text" data-for="sun_receiver_name"></span>
+          </div>
+          <div class="sun_form_group">
+            <label class="sun_form_label" for="sun_receiver_phone">手机号</label>
+            <input class="sun_input" id="sun_receiver_phone" type="tel" inputmode="numeric" placeholder="11 位手机号" maxlength="11">
+            <span class="sun_error_text" data-for="sun_receiver_phone"></span>
+          </div>
+        </div>
+        <div class="sun_row">
+          <div class="sun_form_group">
+            <label class="sun_form_label" for="sun_receiver_city">城市</label>
+            <select class="sun_select" id="sun_receiver_city"></select>
+            <span class="sun_error_text" data-for="sun_receiver_city"></span>
+          </div>
+          <div class="sun_form_group" style="flex:2">
+            <label class="sun_form_label" for="sun_receiver_address">详细地址</label>
+            <input class="sun_input" id="sun_receiver_address" type="text" placeholder="街道 / 门牌号" maxlength="40">
+            <span class="sun_error_text" data-for="sun_receiver_address"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 物品信息 -->
+      <section class="sun_card" style="margin-top:0.875rem">
+        <div class="sun_section_head"><h2 class="sun_section_title">物品信息</h2></div>
+        <div class="sun_row">
+          <div class="sun_form_group">
+            <label class="sun_form_label" for="sun_weight">重量（kg）</label>
+            <input class="sun_input" id="sun_weight" type="number" inputmode="decimal" min="0.5" max="100" step="0.5" value="1">
+            <span class="sun_error_text" data-for="sun_weight"></span>
+          </div>
+          <div class="sun_form_group">
+            <label class="sun_form_label" for="sun_goods">物品类型</label>
+            <select class="sun_select" id="sun_goods">
+              <option value="日用品">日用品</option>
+              <option value="衣物">衣物</option>
+              <option value="文件">文件</option>
+              <option value="数码产品">数码产品</option>
+              <option value="茶具">茶具（易碎）</option>
+              <option value="食品">食品</option>
+              <option value="图书">图书</option>
+            </select>
+          </div>
+        </div>
+        <div class="sun_form_group">
+          <label class="sun_form_label">附加服务</label>
+          <div class="sun_choice">
+            <button class="sun_choice_item" type="button" id="sun_fragile" data-on="0">
+              <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-shield"></use></svg>易碎品
+            </button>
+            <button class="sun_choice_item" type="button" id="sun_insure" data-on="0">
+              <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-wallet"></use></svg>保价
+            </button>
+            <button class="sun_choice_item sun_choice_active" type="button" id="sun_urgent" data-on="0">
+              <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-bolt"></use></svg>不急
+            </button>
+          </div>
+        </div>
+        <div class="sun_form_group" style="margin-bottom:0">
+          <label class="sun_form_label" for="sun_remark">备注</label>
+          <textarea class="sun_textarea" id="sun_remark" placeholder="如：请工作日派送 / 放门口快递柜" maxlength="60"></textarea>
+        </div>
+      </section>
+
+      <!-- 运费试算 -->
+      <section class="sun_card" style="margin-top:0.875rem">
+        <div class="sun_section_head">
+          <h2 class="sun_section_title">运费试算</h2>
+          <span class="sun_muted" id="sun_quote_hint">按重量与目的地实时计算</span>
+        </div>
+        <div class="sun_quote">
+          <div class="sun_quote_body">
+            <p class="sun_quote_title" id="sun_quote_name">请填写重量与目的城市</p>
+            <p class="sun_quote_value" id="sun_quote_price">--</p>
+            <p class="sun_quote_tip" id="sun_quote_tip">首重 + 续重计费，实际以称重为准</p>
+          </div>
+          <div class="sun_tag sun_tag_primary" id="sun_quote_badge">待计算</div>
+        </div>
+        <div id="sun_quote_options"></div>
+      </section>
+
+      <button class="sun_btn sun_btn_block" id="sun_submit" style="margin-top:1rem" type="button">提交寄件订单</button>
+      <p class="sun_muted" style="text-align:center;margin:0.5rem 0 0">提交即表示同意《菜鸟物流服务协议》，需登录后下单</p>
+    </main>
+
+    <footer class="sun_footer">
+      <p><strong>菜鸟物流网站（移动端）</strong> · 高级网页设计 I 三级项目</p>
+      <p>孙宁 · 24001011016</p>
+    </footer>
+
+    <!-- AI 悬浮按钮 -->
+    <button class="sun_ai_fab" id="sun_ai_fab" type="button">
+      <svg class="sun_ico" aria-hidden="true"><use href="images/sunning-icons.svg#sun-sparkles"></use></svg>
+      AI 帮我选
+    </button>
+
+    <!-- AI 对话面板 -->
+    <div class="sun_sheet_mask" id="sun_ai_mask"></div>
+    <section class="sun_sheet" id="sun_ai_sheet" aria-label="AI 智能寄件助手">
+      <header class="sun_sheet_head">
+        <div>
+          <p class="sun_sheet_title">AI 智能寄件助手</p>
+          <p class="sun_muted">说出需求，算法给出最优解</p>
+        </div>
+        <button class="sun_btn sun_btn_sm sun_btn_line" id="sun_ai_close" type="button">关闭</button>
+      </header>
+      <div class="sun_sheet_body" id="sun_ai_body">
+        <div class="sun_chat_row">
+          <span class="sun_chat_avatar">AI</span>
+          <div class="sun_chat_bubble">你好，我是菜鸟 AI 寄件助手。告诉我目的地、重量和时效要求，例如：
+「3 公斤衣服寄杭州，明天到，便宜点」</div>
+        </div>
+      </div>
+      <footer class="sun_sheet_foot">
+        <div class="sun_track_search" style="margin:0">
+          <input class="sun_track_input" id="sun_ai_input" type="text" placeholder="描述你的寄件需求…" maxlength="100">
+          <button class="sun_btn" id="sun_ai_send" type="button">发送</button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script src="js/sun_common.js"></script>
+  <script src="js/sun_ai.js"></script>
+  <script src="js/sun_send.js"></script>
+</body>
+</html>
