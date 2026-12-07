@@ -228,6 +228,85 @@
       </a>`;
   }
 
+  /* ---------- PC 端统一导航与页脚 ---------- */
+  const SUN_PC_NAV = [
+    { file: 'index.html', name: '首页' },
+    { file: 'list.html', name: '寄件服务' },
+    { file: 'track.html', name: '物流查询' },
+    { file: 'about.html#stations', name: '服务网点' },
+    { file: 'about.html', name: '关于我们' }
+  ];
+
+  function sun_current_page() {
+    return location.pathname.split('/').pop() || 'index.html';
+  }
+
+  function sun_build_pc_header() {
+    const page = sun_current_page();
+    const navHtml = SUN_PC_NAV.map((item) => {
+      const active = item.file.split('#')[0] === page ? ' sun_pc_nav_active' : '';
+      return `<a class="${active.trim()}" href="${item.file}">${item.name}</a>`;
+    }).join('');
+    const user = sun_auth.user();
+    const authed = sun_auth.isLogin();
+    const right = authed
+      ? `<a class="sun_pc_user" href="profile.html">${sun_icon('user')}<span>${sun_escape(user && user.username ? user.username : '我的')}</span></a>
+         <a class="sun_pc_admin" href="admin/index.html" target="_blank">管理端</a>`
+      : `<a class="sun_pc_user" href="login.html">${sun_icon('user')}<span>登录 / 注册</span></a>
+         <a class="sun_pc_btn" href="send.html">立即寄件</a>`;
+    return `<header class="sun_pc_header">
+      <div class="sun_pc_header_inner">
+        <a class="sun_pc_logo" href="index.html">
+          <img src="images/sun_logo.svg" alt="菜鸟物流">
+          <b>菜鸟物流</b><span>PC 端</span>
+        </a>
+        <nav class="sun_pc_nav">${navHtml}</nav>
+        <div class="sun_pc_header_right">
+          <a class="sun_pc_search" href="search.html">${sun_icon('search')}<span>搜索服务 / 物流商</span></a>
+          ${right}
+        </div>
+      </div>
+    </header>`;
+  }
+
+  function sun_build_pc_footer() {
+    return `<footer class="sun_pc_footer">
+      <div class="sun_pc_footer_inner">
+        <div class="sun_pc_footer_top">
+          <div class="sun_pc_footer_brand">
+            <b><img src="images/sun_logo.svg" alt="">菜鸟物流</b>
+            <p>领先的电商物流服务平台，提供寄件、查件、智能选快递一站式服务。</p>
+          </div>
+          <div class="sun_pc_footer_col"><h4>寄件服务</h4>
+            <a href="send.html">在线寄件</a><a href="list.html">物流商列表</a>
+            <a href="search.html">服务搜索</a><a href="orders.html">我的订单</a></div>
+          <div class="sun_pc_footer_col"><h4>查询服务</h4>
+            <a href="track.html">物流轨迹查询</a><a href="about.html#stations">服务网点</a>
+            <a href="about.html">帮助中心</a><a href="about.html">关于我们</a></div>
+          <div class="sun_pc_footer_col"><h4>管理入口</h4>
+            <a href="admin/index.html" target="_blank">后台管理端</a>
+            <a href="profile.html">个人中心</a><a href="login.html">账号登录</a>
+            <a href="register.html">免费注册</a></div>
+        </div>
+        <div class="sun_pc_footer_bottom">
+          <p>菜鸟物流网站 · 高级网页设计 I 三级项目 · 孙宁 24001011016</p>
+          <p>本页面为课程设计作品，数据仅用于演示，与菜鸟集团官方无关</p>
+        </div>
+      </div>
+    </footer>`;
+  }
+
+  function sun_init_pc_layout() {
+    if (SUN_IN_ADMIN) return;
+    const page = sun_current_page();
+    const root = sun_el('.sun_page');
+    if (!root || sun_el('.sun_pc_header')) return;
+
+    const isAuth = page === 'login.html' || page === 'register.html';
+    root.insertAdjacentHTML('afterbegin', sun_build_pc_header());
+    if (!isAuth) root.insertAdjacentHTML('beforeend', sun_build_pc_footer());
+  }
+
   /* ---------- 导出 ---------- */
   window.SUN = {
     renderCarrier: sun_render_carrier,
@@ -253,5 +332,8 @@
     LOGIN_PAGE: SUN_LOGIN_PAGE
   };
 
-  document.addEventListener('DOMContentLoaded', sun_init_scroll);
+  document.addEventListener('DOMContentLoaded', () => {
+    sun_init_pc_layout();
+    sun_init_scroll();
+  });
 })(window, document);
