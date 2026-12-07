@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙宁 | 学号：24001011016 | 时间：2026-12-03 | 大模型：Auto
+  菜鸟物流管理端 —— 服务网点管理（增删改查 / 搜索 / 分页）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2130">
+  <title>网点管理 · 菜鸟物流管理端</title>
+  <link rel="stylesheet" href="../css/sunning.css">
+</head>
+<body class="sun_admin_body">
+  <div class="sun_page">
+    <header class="sun_admin_top">
+      <svg class="sun_ico" aria-hidden="true"><use href="../images/sunning-icons.svg#sun-store"></use></svg>
+      <strong>网点管理</strong>
+      <span class="sun_admin_badge" id="sun_admin_user">--</span>
+    </header>
+    <nav class="sun_admin_nav" id="sun_admin_nav"></nav>
+
+    <main class="sun_main sun_main_plain">
+      <div class="sun_toolbar" style="margin-top:0.75rem">
+        <input class="sun_input" id="sun_station_kw" type="search" placeholder="搜索网点 / 地址 / 区县" maxlength="20">
+        <button class="sun_btn sun_btn_sm" id="sun_station_search" type="button">搜索</button>
+        <button class="sun_btn sun_btn_sm sun_btn_ghost" id="sun_station_add" type="button">新增</button>
+      </div>
+
+      <p class="sun_muted" id="sun_station_summary">加载中…</p>
+      <section id="sun_station_admin_list"></section>
+      <div class="sun_pager" id="sun_station_admin_pager"></div>
+    </main>
+  </div>
+
+  <div class="sun_drawer_mask" id="sun_drawer_mask"></div>
+  <section class="sun_drawer" id="sun_drawer">
+    <header class="sun_drawer_head">
+      <p class="sun_sheet_title" id="sun_drawer_title">编辑网点</p>
+      <button class="sun_btn sun_btn_sm sun_btn_line" id="sun_drawer_close" type="button">关闭</button>
+    </header>
+    <form class="sun_drawer_body" id="sun_drawer_form" novalidate></form>
+    <footer class="sun_drawer_foot">
+      <button class="sun_btn sun_btn_line" id="sun_drawer_cancel" type="button">取消</button>
+      <button class="sun_btn" id="sun_drawer_submit" type="button">保存</button>
+    </footer>
+  </section>
+
+  <script src="../js/sun_common.js"></script>
+  <script src="../js/admin/sun_admin.js"></script>
+  <script src="../js/admin/sun_admin_stations.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙宁 | 学号：24001011016 | 时间：2026-12-03 | 大模型：Auto
+  菜鸟物流管理端 —— 仪表盘（统计卡片 + 接口驱动的 canvas 图表）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2130">
+  <title>仪表盘 · 菜鸟物流管理端</title>
+  <link rel="stylesheet" href="../css/sunning.css">
+</head>
+<body class="sun_admin_body">
+  <div class="sun_page">
+    <header class="sun_admin_top">
+      <svg class="sun_ico" aria-hidden="true"><use href="../images/sunning-icons.svg#sun-chart"></use></svg>
+      <strong>管理端</strong>
+      <span class="sun_admin_badge" id="sun_admin_user">加载中</span>
+    </header>
+    <nav class="sun_admin_nav" id="sun_admin_nav"></nav>
+
+    <main class="sun_main sun_main_plain">
+      <section class="sun_stat_cards" style="margin-top:0.75rem">
+        <div class="sun_stat_card sun_stat_card_primary"><span>订单总数</span><b id="sun_card_orders">--</b></div>
+        <div class="sun_stat_card sun_stat_card_blue"><span>今日新增</span><b id="sun_card_today">--</b></div>
+        <div class="sun_stat_card sun_stat_card_green"><span>累计运费（元）</span><b id="sun_card_income">--</b></div>
+        <div class="sun_stat_card sun_stat_card_ink"><span>注册用户 / 物流商</span><b id="sun_card_users">--</b></div>
+      </section>
+
+      <section class="sun_chart_card">
+        <div class="sun_chart_head">
+          <strong>近 7 天寄件量</strong>
+          <span id="sun_chart_trend_tip">接口数据</span>
+        </div>
+        <canvas class="sun_chart_canvas" id="sun_chart_trend" height="180"></canvas>
+      </section>
+
+      <section class="sun_chart_card">
+        <div class="sun_chart_head">
+          <strong>物流商订单占比</strong>
+          <span>Top 6</span>
+        </div>
+        <canvas class="sun_chart_canvas" id="sun_chart_carrier" height="180"></canvas>
+      </section>
+
+      <section class="sun_chart_card">
+        <div class="sun_chart_head">
+          <strong>订单状态分布</strong>
+          <span id="sun_chart_status_tip">共 0 单</span>
+        </div>
+        <canvas class="sun_chart_canvas" id="sun_chart_status" height="150"></canvas>
+      </section>
+
+      <section class="sun_section">
+        <div class="sun_section_head">
+          <h2 class="sun_section_title">最新订单</h2>
+          <a class="sun_section_more" href="orders.html">全部</a>
+        </div>
+        <div id="sun_latest_orders"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/sun_common.js"></script>
+  <script src="../js/admin/sun_admin.js"></script>
+  <script src="../js/admin/sun_admin_chart.js"></script>
+  <script src="../js/admin/sun_admin_dash.js"></script>
+</body>
+</html>

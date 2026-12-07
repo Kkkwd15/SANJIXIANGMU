@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙宁 | 学号：24001011016 | 时间：2026-12-03 | 大模型：Auto
+  菜鸟物流管理端 —— 管理员登录（图形验证码 + 角色校验）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2130">
+  <title>管理端登录 · 菜鸟物流</title>
+  <link rel="stylesheet" href="../css/sunning.css">
+</head>
+<body class="sun_admin_body">
+  <div class="sun_page" style="background:#fff">
+    <header class="sun_admin_top">
+      <svg class="sun_ico" aria-hidden="true"><use href="../images/sunning-icons.svg#sun-chart"></use></svg>
+      <strong>菜鸟物流 · 管理端</strong>
+      <a class="sun_admin_badge" href="../index.html">返回前台</a>
+    </header>
+
+    <main class="sun_main sun_main_plain" style="padding-top:1.5rem">
+      <h1 class="sun_auth_title" style="font-size:1.25rem">管理员登录</h1>
+      <p class="sun_auth_desc">仅管理员账号可进入后台管理</p>
+
+      <form class="sun_auth_form" id="sun_admin_login_form" novalidate>
+        <div class="sun_auth_field">
+          <svg class="sun_ico" aria-hidden="true"><use href="../images/sunning-icons.svg#sun-user"></use></svg>
+          <input id="sun_admin_username" type="text" placeholder="管理员用户名" maxlength="16" autocomplete="username">
+        </div>
+        <span class="sun_error_text" data-for="sun_admin_username"></span>
+
+        <div class="sun_auth_field">
+          <svg class="sun_ico" aria-hidden="true"><use href="../images/sunning-icons.svg#sun-shield"></use></svg>
+          <input id="sun_admin_password" type="password" placeholder="登录密码" maxlength="20" autocomplete="current-password">
+        </div>
+        <span class="sun_error_text" data-for="sun_admin_password"></span>
+
+        <div class="sun_auth_field">
+          <svg class="sun_ico" aria-hidden="true"><use href="../images/sunning-icons.svg#sun-scan"></use></svg>
+          <input id="sun_admin_captcha" type="text" placeholder="图形验证码" maxlength="4" autocomplete="off">
+          <span class="sun_captcha_img" id="sun_admin_captcha_img" title="点击刷新"></span>
+        </div>
+        <span class="sun_error_text" data-for="sun_admin_captcha"></span>
+
+        <button class="sun_btn sun_btn_block" id="sun_admin_login_btn" type="submit">登录管理端</button>
+      </form>
+
+      <p class="sun_muted" style="text-align:center;margin-top:1rem">演示账号：admin / 123456</p>
+      <p class="sun_muted" style="text-align:center;margin-top:0.5rem">
+        <a href="../login.html">普通用户登录入口</a>
+      </p>
+    </main>
+  </div>
+
+  <script src="../js/sun_common.js"></script>
+  <script src="../js/admin/sun_admin_login.js"></script>
+</body>
+</html>
