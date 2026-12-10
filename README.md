@@ -2,6 +2,7 @@
 
 > 姓名：孙宁 ｜ 学号：24001011016 ｜ 课程：高级网页设计 I 三级项目
 > 端：PC 端 ｜ 后端路径：A（Node.js + Express + SQLite 真实数据库） ｜ 端口：9016
+> 发布地址：https://github.com/Kkkwd15/SANJIXIANGMU
 
 ## 一、项目概况
 
