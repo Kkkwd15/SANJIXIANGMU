@@ -9,8 +9,10 @@ node_modules/
 backend/.env
 
 # 数据库文件（由 npm run db:init 重建）
-backend/db/*.db
-backend/db/*.db-journal
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
 
 # 课程文档与含密钥的说明文件
 *.docx
